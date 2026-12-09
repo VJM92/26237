@@ -1,151 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Mundo de Mini | Juguetes Indestructibles para Perros</title>
+<html lang="es">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="El Mundo de Mini: tienda online de juguetes resistentes para perros con catálogo dinámico y carrito persistente en localStorage.">
+   <meta name="keywords" content="El Mundo de Mini, juguetes para perros, mordida potente, ecommerce, carrito de compras">
+   <meta name="author" content="Vanina Johanna Marxsen">
+   <title>El Mundo de Mini | E-Commerce</title>
+
+   <link rel="stylesheet" href="./css/style.css">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Pinyon+Script&display=swap"
+      rel="stylesheet">
+
+   <script defer src="./js/api-products.js"></script>
+   <script defer src="./js/products.js"></script>
+   <script defer src="./js/cart.js"></script>
 </head>
+
 <body>
 
+   <header>
+      <a href="#inicio" class="logo-link" aria-label="El Mundo de Mini - Inicio">
+         <span class="brand-logo">El Mundo de <span>Mini</span> 🦴</span>
+      </a>
 
-  <header>
-    <div class="logo">
-      <h1>El Mundo de <span>Mini</span> 🦴</h1>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#resenas">Reseñas</a></li>
-        <li><a href="#multimedia">Multimedia</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
+      <nav class="menu" aria-label="Navegación principal">
+         <ul class="menu-principal">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#product">Productos</a></li>
+            <li><a href="#multimedia">Multimedia</a></li>
+            <li><a href="#review">Reseña</a></li>
+            <li><a href="#contact">Contacto</a></li>
+            <li class="shopping-cart">
+               <a href="#cart-drawer" id="cart-toggle" aria-label="Abrir carrito de compras">
+                  🛒
+                  <span class="count" id="count"></span>
+               </a>
+            </li>
+         </ul>
+      </nav>
+   </header>
 
-  <main>
-
-    <section id="inicio" class="hero">
-      <div class="hero-content">
-        <h2>Aprobado por Mini: ¡Juguetes a Prueba de Mordidas!</h2>
-        <p>Diseñados con caucho ultra resistente para masticadores insaciables y perros de mordida potente.</p>
-        <a href="#productos" class="btn-hero">Ver Catálogo Resistente</a>
+   <main id="inicio" class="container-main">
+      <div class="description">
+         <h1>El Mundo de Mini</h1>
+         <p>Juguetes y accesorios resistentes para perros con mordida potente, catálogo dinámico y carrito persistente.</p>
+         <a href="#product" class="hero-btn">Ver Catálogo</a>
       </div>
-    </section>
+   </main>
 
-  
-    <section id="productos" class="section-container">
-      <h2>Juguetes Ultra Resistentes</h2>
-      <div class="productos-flex">
-        
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?q=80&w=600&auto=format&fit=crop" alt="Perro mordiendo pelota de caucho" loading="lazy">
-          <h3>Pelota Titan Rubber</h3>
-          <p>Caucho macizo irrompible. Rebote impredecible y textura para masajear encías mientras juegan.</p>
-          <span class="precio">$34.990</span>
-          <button>Añadir al Carrito</button>
-        </article>
+   <section id="product" class="container-product" aria-labelledby="catalogo-heading">
+      <h2 id="catalogo-heading">Nuestro Catálogo</h2>
+      <h3 class="description">Productos destacados</h3>
 
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?q=80&w=600&auto=format&fit=crop" alt="Perro con aro de cuerda y hule duro" loading="lazy">
-          <h3>Aro de Tracción Extrema</h3>
-          <p>Ideal para juegos de tironeo entre tú y tu perro o para entrenamiento de mandíbula sin desgaste.</p>
-          <span class="precio">$28.500</span>
-          <button>Añadir al Carrito</button>
-        </article>
+      <div id="product-container" class="product-container" aria-live="polite"></div>
 
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=600&auto=format&fit=crop" alt="Perro jugando intensamente con un hueso duro" loading="lazy">
-          <h3>Hueso Dental Armor</h3>
-          <p>Fabricado en nylon denso y saborizado. Diseñado para resistir meses de masticación continua.</p>
-          <span class="precio">$26.200</span>
-          <button>Añadir al Carrito</button>
-        </article>
+      <button type="button" id="mostrar-products" class="mostrar-products">
+         Mostrar más productos
+      </button>
+   </section>
 
+   <section id="multimedia" class="container-multimedia">
+      <h2>Mini en Acción</h2>
+      <p class="multimedia-text">Mirá una demostración de resistencia y juego activo.</p>
+      <div class="multimedia-box">
+         <iframe
+            src="https://www.youtube-nocookie.com/embed/UpDU-WNwbnk"
+            title="Demostración de juguetes resistentes para perros"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+         </iframe>
       </div>
-    </section>
+   </section>
 
-    <section id="resenas" class="section-container bg-alt">
-      <h2>Lo que dicen las Jaurías Satisfactorias</h2>
-      <div class="resenas-grid">
-        
-        <article class="resena-card">
-          <p class="comentario">"Mi Pitbull destruía cualquier juguete en 5 minutos. La pelota Titan de Mini lleva 3 meses intacta. Increíble."</p>
-          <span class="autor">🐾 Lucas y "Thor"</span>
-        </article>
+   <section id="review" class="container-review">
+      <h2>Lo que Opinan Nuestros Clientes</h2>
 
-        <article class="resena-card">
-          <p class="comentario">"Mini sabe exactamente lo que necesitan los perros grandes. El hueso de nylon es la salvación de mis muebles."</p>
-          <span class="autor">🐾 Camila y "Rocco"</span>
-        </article>
+      <div class="review-grid">
+         <article class="review-card">
+            <p>"Aprobado por Mini: los juguetes aguantan un montón y el envío llegó a tiempo."</p>
+            <span>Lucas y Thor</span>
+         </article>
 
-        <article class="resena-card">
-          <p class="comentario">"La atención y la calidad de los materiales son de 10. ¡Por fin una tienda que no miente con la durabilidad!"</p>
-          <span class="autor">🐾 Valeria y "Atena"</span>
-        </article>
+         <article class="review-card">
+            <p>"Muy buena calidad en los materiales y súper práctico armar el pedido en la web."</p>
+            <span>Camila y Rocco</span>
+         </article>
 
-        <article class="resena-card">
-          <p class="comentario">"Llegó rapidísimo a casa. A mi Pastor Alemán le encantó el aro de tracción, jugamos todos los días."</p>
-          <span class="autor">🐾 Gonzalo y "Max"</span>
-        </article>
-
+         <article class="review-card">
+            <p>"Excelente atención y productos pensados para perros con mordida fuerte."</p>
+            <span>Valeria y Atena</span>
+         </article>
       </div>
-    </section>
+   </section>
 
-    <section id="multimedia" class="section-container">
-      <h2>Pruebas de Resistencia con Mini & Amigos</h2>
-      <div class="multimedia-container">
-        
-        <iframe 
-          width="100%" 
-          height="380" 
-          src="https://www.youtube-nocookie.com/embed/UpDU-WNwbnk" 
-          title="Demostración de juguetes de resistencia extrema para perros" 
-          frameborder="0" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
+   <section id="contact" class="container-contact">
+      <h2>Contactanos</h2>
+
+      <form id="contact-form" action="https://formspree.io/f/mgaondoa" method="POST" novalidate>
+         <fieldset class="contact-fieldset">
+            <legend>Formulario de Contacto</legend>
+
+            <div class="form-group">
+               <label for="name">Nombre:</label>
+               <input type="text" id="name" name="name" required autocomplete="name" placeholder="Tu nombre">
+            </div>
+
+            <div class="form-group">
+               <label for="email">Email:</label>
+               <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@correo.com">
+            </div>
+
+            <div class="form-group">
+               <label for="message">Mensaje:</label>
+               <textarea id="message" name="message" rows="4" required placeholder="Contanos sobre tu perro o tu consulta"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar</button>
+            <p id="form-feedback" class="feedback-msg" role="alert" aria-live="polite"></p>
+         </fieldset>
+      </form>
+      <div class="contact-instagram">
+         <p>
+            ¿Querés ver más aventuras?
+            <a
+               href="https://www.instagram.com/mini.t.rex/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="instagram-link"
+            >
+               Vení a conocer a Mini <strong>@mini.t.rex</strong> en Instagram
+            </a>
+         </p>
       </div>
-    </section>
+   </section>
 
-    <section id="contacto" class="section-container bg-alt">
-      <h2>¿Necesitas ayuda? ¡Estamos para vos!</h2>
-      <div class="contacto-wrapper">
-        <p>Escríbenos cuéntanos la raza o intensidad de mordida de tu mascota para recomendarte el juguete perfecto.</p>
-        
-              <form action="https://formspree.io/f/mgaondoa" method="POST" class="form-contacto">
-          <div class="form-group">
-            <label for="nombre">Tu Nombre</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Ej: Maria Perez">
-          </div>
+   <div id="cart-backdrop" class="cart-backdrop" hidden></div>
 
-          <div class="form-group">
-            <label for="email">Correo Electrónico</label>
-            <input type="email" id="email" name="email" required placeholder="tu@email.com">
-          </div>
-
-          <div class="form-group">
-            <label for="mensaje">Raza/Tamaño y Consulta</label>
-            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej: Tengo un Rottweiler de 2 años con mordida fuerte, ¿cuál me recomiendan?"></textarea>
-          </div>
-
-          <button type="submit" class="btn-submit">Enviar Consulta 🐾</button>
-        </form>
+   <aside id="cart-drawer" class="cart-drawer" aria-labelledby="cart-heading" aria-hidden="true">
+      <div class="cart-drawer-header">
+         <h2 id="cart-heading">Carrito de Compras</h2>
+         <button type="button" id="close-cart" class="cart-close-btn" aria-label="Cerrar carrito">✕</button>
       </div>
-    </section>
 
-  </main>
-  
-  <footer>
-    <p>&copy; 2026 El Mundo de Mini. Todos los derechos reservados.</p>
-    <p>Alumna: Vanina Johanna Marxsen - Front-EndJS - Talento Tech</p>
-  </footer>
+      <div id="item-products" class="cart-drawer-body" aria-live="polite"></div>
+
+      <div class="cart-drawer-footer">
+         <button type="button" id="checkout-button" hidden>Finalizar Compra</button>
+         <button type="button" id="clear-cart-button" class="clear-cart-btn" hidden>Vaciar carrito</button>
+
+         <div id="checkout-modal-notice" class="checkout-notice-card" role="dialog" aria-live="polite" hidden>
+            <p class="checkout-thanks">¡Gracias por tu compra!</p>
+            <p class="checkout-simulation">
+               Esto es una simulación y no una transacción real, ya que forma parte de un proyecto estudiantil.
+            </p>
+            <a href="#product" id="keep-browsing-btn" class="keep-browsing-btn">Seguir mirando</a>
+         </div>
+      </div>
+   </aside>
+
+   <footer>
+      <p>&copy; 2026 El Mundo de Mini. Todos los derechos reservados.</p>
+      <p>Alumna: Vanina Johanna Marxsen - Front-End JS - Talento Tech</p>
+   </footer>
 
 </body>
+
 </html>
